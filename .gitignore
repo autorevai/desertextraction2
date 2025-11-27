@@ -1,0 +1,40 @@
+# Godot-specific ignores
+.import/
+export.cfg
+export_presets.cfg
+
+# Imported translations (automatically generated from CSV files)
+*.translation
+
+# Mono-specific ignores (if using Mono)
+# data_*/
+# mono_crash.*.json
+
+# System-specific files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# IDE-specific files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Build files
+*.exe
+*.pck
+*.app
+
+# Log files
+*.log
+
+# Temporary files
+*.tmp
+*.temp
+

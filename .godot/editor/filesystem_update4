@@ -1,0 +1,12 @@
+res://scenes/enemies/grunt.tscn
+res://scripts/managers/game_manager.gd
+res://scripts/player/player.gd
+res://scripts/enemies/enemy.gd
+res://scripts/ui/hud.gd
+res://scripts/weapons/weapon.gd
+res://scripts/world/desert_world.gd
+res://scripts/world/enemy_spawner.gd
+res://scenes/enemies/boss.tscn
+res://scripts/enemies/boss_enemy.gd
+res://scripts/world/biome_system.gd
+res://scripts/world/enhanced_world.gd

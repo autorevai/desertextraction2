@@ -1,0 +1,47 @@
+[gd_scene load_steps=6 format=3 uid="uid://pistol_scene"]
+
+[ext_resource type="Script" path="res://scripts/weapons/pistol.gd" id="1_pistol"]
+[ext_resource type="PackedScene" uid="uid://pistol_model" path="res://assets/models/weapons/Pistol_1.gltf" id="2_pistol_model"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_slide"]
+size = Vector3(0.04, 0.06, 0.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_grip"]
+size = Vector3(0.03, 0.1, 0.04)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gun"]
+albedo_color = Color(0.15, 0.15, 0.15, 1)
+metallic = 0.8
+roughness = 0.3
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_muzzle"]
+emission_shape = 1
+emission_sphere_radius = 0.01
+direction = Vector3(0, 0, -1)
+spread = 15.0
+initial_velocity_min = 2.0
+initial_velocity_max = 5.0
+gravity = Vector3(0, 0, 0)
+scale_min = 0.5
+scale_max = 1.5
+color = Color(1, 0.8, 0.3, 1)
+
+[node name="Pistol" type="Node3D"]
+script = ExtResource("1_pistol")
+
+[ext_resource type="PackedScene" uid="uid://pistol_model" path="res://assets/models/weapons/Pistol_1.gltf" id="2_pistol_model"]
+
+[node name="Model" parent="." instance=ExtResource("2_pistol_model")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+scale = Vector3(1.0, 1.0, 1.0)
+
+[node name="MuzzleFlash" type="GPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.15)
+emitting = false
+amount = 8
+lifetime = 0.1
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_muzzle")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]

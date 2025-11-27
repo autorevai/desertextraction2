@@ -1,0 +1,114 @@
+[gd_scene load_steps=10 format=3 uid="uid://main_scene"]
+
+[ext_resource type="Script" path="res://scripts/world/enhanced_world.gd" id="1_world"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="2_player"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="3_hud"]
+[ext_resource type="Script" path="res://scripts/world/enemy_spawner.gd" id="4_spawner"]
+[ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="5_pause"]
+[ext_resource type="PackedScene" path="res://scenes/ui/level_complete.tscn" id="6_level_complete"]
+[ext_resource type="PackedScene" path="res://scenes/ui/victory_screen.tscn" id="7_victory"]
+[ext_resource type="PackedScene" path="res://scenes/ui/game_over_screen.tscn" id="8_gameover"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_sky"]
+sky_top_color = Color(0.5, 0.7, 1.0, 1)
+sky_horizon_color = Color(1.0, 0.9, 0.75, 1)
+ground_bottom_color = Color(0.6, 0.5, 0.4, 1)
+ground_horizon_color = Color(0.9, 0.85, 0.75, 1)
+sun_angle_max = 45.0
+sun_curve = 0.15
+sun_energy_multiplier = 1.2
+
+[sub_resource type="Sky" id="Sky_sky"]
+sky_material = SubResource("ProceduralSkyMaterial_sky")
+
+[sub_resource type="Environment" id="Environment_main"]
+background_mode = 2
+sky = SubResource("Sky_sky")
+ambient_light_source = 2
+ambient_light_color = Color(1, 0.95, 0.85, 1)
+ambient_light_energy = 0.4
+tonemap_mode = 3
+tonemap_exposure = 1.1
+tonemap_white = 1.2
+ssao_enabled = true
+ssao_radius = 3.0
+ssao_intensity = 1.5
+ssao_quality = 2
+ssil_enabled = true
+ssil_radius = 5.0
+ssil_intensity = 1.0
+ssil_quality = 2
+glow_enabled = true
+glow_intensity = 0.4
+glow_bloom = 0.15
+glow_blend_mode = 2
+glow_hdr_threshold = 1.0
+glow_hdr_scale = 2.0
+glow_hdr_luminance_cap = 12.0
+fog_enabled = true
+fog_light_color = Color(0.95, 0.9, 0.8, 1)
+fog_density = 0.002
+fog_sky_affect = 0.3
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.01
+volumetric_fog_albedo = Color(0.95, 0.9, 0.85, 1)
+volumetric_fog_emission = Color(0.95, 0.85, 0.7, 1)
+volumetric_fog_emission_energy = 0.5
+adjustment_enabled = true
+adjustment_brightness = 1.05
+adjustment_contrast = 1.1
+adjustment_saturation = 0.95
+
+[node name="Main" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_main")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866, -0.433, 0.25, 0, 0.5, 0.866, -0.5, -0.75, 0.433, 50, 100, 30)
+light_color = Color(1, 0.95, 0.85, 1)
+light_energy = 1.5
+light_indirect_energy = 0.8
+shadow_enabled = true
+shadow_bias = 0.01
+directional_shadow_mode = 1
+directional_shadow_split_1 = 0.1
+directional_shadow_split_2 = 0.2
+directional_shadow_split_3 = 0.5
+directional_shadow_blend_splits = true
+directional_shadow_max_distance = 200.0
+directional_shadow_fade_start = 0.8
+
+[node name="FillLight" type="DirectionalLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.707, 0.707, 0, -0.707, 0.707, -30, 50, -20)
+light_color = Color(0.6, 0.75, 1, 1)
+light_energy = 0.3
+shadow_enabled = false
+
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="."]
+groups = ["navigation"]
+
+[node name="NavigationMeshInstance3D" type="NavigationMeshInstance3D" parent="NavigationRegion3D"]
+
+[node name="EnhancedWorld" type="Node3D" parent="."]
+script = ExtResource("1_world")
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -10)
+
+[node name="HUD" parent="." instance=ExtResource("3_hud")]
+
+[node name="PauseMenu" parent="." instance=ExtResource("5_pause")]
+
+[node name="LevelComplete" parent="." instance=ExtResource("6_level_complete")]
+
+[node name="VictoryScreen" parent="." instance=ExtResource("7_victory")]
+
+[node name="GameOverScreen" parent="." instance=ExtResource("8_gameover")]
+
+[node name="EnemySpawner" type="Node3D" parent="."]
+script = ExtResource("4_spawner")
+
+[node name="SpawnTimer" type="Timer" parent="EnemySpawner"]
+wait_time = 3.0
+autostart = true

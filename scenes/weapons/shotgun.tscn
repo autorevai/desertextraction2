@@ -1,0 +1,52 @@
+[gd_scene load_steps=6 format=3 uid="uid://shotgun_scene"]
+
+[ext_resource type="Script" path="res://scripts/weapons/shotgun.gd" id="1_shotgun"]
+[ext_resource type="PackedScene" uid="uid://smg_model" path="res://assets/models/weapons/SMG_1.gltf" id="2_smg_model"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_barrel"]
+top_radius = 0.02
+bottom_radius = 0.025
+height = 0.5
+
+[sub_resource type="BoxMesh" id="BoxMesh_body"]
+size = Vector3(0.06, 0.08, 0.25)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gun"]
+albedo_color = Color(0.2, 0.18, 0.15, 1)
+metallic = 0.6
+roughness = 0.4
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wood"]
+albedo_color = Color(0.4, 0.25, 0.15, 1)
+metallic = 0.0
+roughness = 0.7
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_muzzle"]
+emission_shape = 1
+emission_sphere_radius = 0.03
+direction = Vector3(0, 0, -1)
+spread = 30.0
+initial_velocity_min = 3.0
+initial_velocity_max = 8.0
+gravity = Vector3(0, 0, 0)
+scale_min = 0.8
+scale_max = 2.0
+color = Color(1, 0.7, 0.2, 1)
+
+[node name="Shotgun" type="Node3D"]
+script = ExtResource("1_shotgun")
+
+[node name="Model" parent="." instance=ExtResource("2_smg_model")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+scale = Vector3(1.0, 1.0, 1.0)
+
+[node name="MuzzleFlash" type="GPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.45)
+emitting = false
+amount = 16
+lifetime = 0.15
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_muzzle")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]

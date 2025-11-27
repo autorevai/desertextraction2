@@ -1,0 +1,85 @@
+[gd_scene load_steps=5 format=3 uid="uid://explosion"]
+
+[sub_resource type="Gradient" id="Gradient_explosion"]
+offsets = PackedFloat32Array(0, 0.2, 0.5, 1)
+colors = PackedColorArray(1, 1, 0.8, 1, 1, 0.5, 0, 1, 0.8, 0.2, 0, 0.6, 0.2, 0.2, 0.2, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_explosion"]
+gradient = SubResource("Gradient_explosion")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_explosion"]
+emission_shape = 1
+emission_sphere_radius = 0.5
+direction = Vector3(0, 1, 0)
+spread = 180.0
+initial_velocity_min = 5.0
+initial_velocity_max = 15.0
+gravity = Vector3(0, 2, 0)
+scale_min = 0.2
+scale_max = 0.8
+color_ramp = SubResource("GradientTexture1D_explosion")
+
+[sub_resource type="SphereMesh" id="SphereMesh_explosion"]
+
+[node name="Explosion" type="Node3D"]
+
+[node name="GPUParticles3D" type="GPUParticles3D" parent="."]
+emitting = false
+amount = 100
+lifetime = 1.5
+one_shot = true
+explosiveness = 0.8
+process_material = SubResource("ParticleProcessMaterial_explosion")
+draw_pass_1 = SubResource("SphereMesh_explosion")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="."]
+light_color = Color(1, 0.6, 0.2, 1)
+light_energy = 8.0
+omni_range = 15.0
+omni_attenuation = 2.0
+
+[node name="Shockwave" type="MeshInstance3D" parent="."]
+mesh = SubResource("SphereMesh_shockwave")
+
+[sub_resource type="SphereMesh" id="SphereMesh_shockwave"]
+radius = 0.5
+height = 1.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_shockwave"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(1, 0.8, 0.4, 0.3)
+emission_enabled = true
+emission = Color(1, 0.5, 0, 1)
+emission_energy_multiplier = 2.0
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 2.0
+one_shot = true
+autostart = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_explosion")
+}
+autoplay = "explode"
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_explosion"]
+
+[sub_resource type="Animation" id="Animation_explode"]
+resource_name = "explode"
+length = 1.5
+tracks/0/type = "value"
+tracks/0/path = NodePath("Shockwave:scale")
+tracks/0/interp = 1
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3, 1.5),
+"values": [Vector3(0.1, 0.1, 0.1), Vector3(5, 5, 5), Vector3(10, 10, 10)]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath("OmniLight3D:light_energy")
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.5, 1.5),
+"values": [0.0, 8.0, 2.0, 0.0]
+}
+
